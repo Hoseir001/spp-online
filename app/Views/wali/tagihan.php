@@ -221,7 +221,10 @@
             $.ajax({
                 url: '/wali/bayar/token',
                 type: 'POST',
-                data: { id_tagihan: id_tagihan },
+                data: {
+                    id_tagihan: id_tagihan,
+                    "<?= csrf_token() ?>": "<?= csrf_hash() ?>"
+                },
                 dataType: 'json',
                 success: function(response) {
                     if (response.status === 'success') {

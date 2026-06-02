@@ -18,10 +18,6 @@ class SiswaController extends BaseController
 
     public function index()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         // Join dengan data orang tua agar terlihat relasinya
         $siswa = $this->siswaModel->select('siswa.*, orang_tua.nama_orang_tua')
                                   ->join('orang_tua', 'orang_tua.id_orang_tua = siswa.id_orang_tua', 'left')
@@ -37,10 +33,6 @@ class SiswaController extends BaseController
 
     public function create()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $data = [
             'title' => 'Tambah Data Siswa',
             'orang_tua' => $this->ortuModel->findAll()
@@ -78,10 +70,6 @@ class SiswaController extends BaseController
 
     public function edit($nis)
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $data = [
             'title' => 'Edit Data Siswa',
             'siswa' => $this->siswaModel->find($nis),

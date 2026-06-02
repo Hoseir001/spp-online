@@ -15,10 +15,6 @@ class TahunPelajaranController extends BaseController
 
     public function index()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $data = [
             'title' => 'Tahun Pelajaran',
             'tahun_pelajaran' => $this->tahunModel->findAll()

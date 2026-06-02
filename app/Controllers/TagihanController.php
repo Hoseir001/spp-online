@@ -28,10 +28,6 @@ class TagihanController extends BaseController
     // --- TAMPILKAN DAFTAR TAGIHAN ---
     public function index()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $tahunAktif = $this->tahunModel->where('status', 'Aktif')->first();
 
         // Ambil filter dari request
@@ -73,10 +69,6 @@ class TagihanController extends BaseController
     // --- HALAMAN BUAT TAGIHAN ---
     public function create()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $data = [
             'title'           => 'Buat Tagihan SPP',
             'kelas'           => $this->kelasModel->findAll(),
@@ -189,10 +181,6 @@ class TagihanController extends BaseController
     // --- MONITORING SELURUH TRANSAKSI (REAL-TIME) ---
     public function monitoring()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $db = \Config\Database::connect();
         $transaksi = $db->table('pembayaran')
                          ->select('pembayaran.*, tagihan.bulan, tagihan.nominal, siswa.nama_siswa, siswa.nis, kelas.nama_kelas')
@@ -215,10 +203,6 @@ class TagihanController extends BaseController
     // --- HALAMAN PILIH RANGE TANGGAL LAPORAN ---
     public function laporanView()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         return view('admin/tagihan/laporan', [
             'title' => 'Laporan Keuangan'
         ]);
@@ -227,10 +211,6 @@ class TagihanController extends BaseController
     // --- EKSPOR LAPORAN (PDF / EXCEL) ---
     public function laporanExport()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $tgl_mulai   = $this->request->getPost('tgl_mulai');
         $tgl_selesai = $this->request->getPost('tgl_selesai');
         $format      = $this->request->getPost('format');

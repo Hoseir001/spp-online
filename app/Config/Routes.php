@@ -23,15 +23,15 @@ $routes->get('register/kepsek', 'AuthController::registerKepsek');
 $routes->post('register/kepsek/process', 'AuthController::registerKepsekProcess');
 
 // Halaman Dashboard Pasca-login
-$routes->group('dashboard', function($routes) {
-    $routes->get('wali', 'AuthController::dashboardWali');
-    $routes->get('admin', 'AuthController::dashboardAdmin');
+$routes->group('dashboard', ['filter' => 'auth'], function($routes) {
+    $routes->get('wali', 'AuthController::dashboardWali', ['filter' => 'auth:wali']);
+    $routes->get('admin', 'AuthController::dashboardAdmin', ['filter' => 'auth:admin']);
     // PERUBAHAN: Dialihkan ke DashboardController untuk memproses data grafik real-time
-    $routes->get('kepsek', 'DashboardController::index'); 
+    $routes->get('kepsek', 'DashboardController::index', ['filter' => 'auth:ks']);
 });
 
 // Rute Manajemen Master Data Admin
-$routes->group('admin', function($routes) {
+$routes->group('admin', ['filter' => 'auth:admin'], function($routes) {
     // Tahun Pelajaran
     $routes->get('tahun-pelajaran', 'TahunPelajaranController::index');
     $routes->post('tahun-pelajaran/store', 'TahunPelajaranController::store');
@@ -72,7 +72,7 @@ $routes->group('admin', function($routes) {
 });
 
 // Rute untuk Wali Murid
-$routes->group('wali', function($routes) {
+$routes->group('wali', ['filter' => 'auth:wali'], function($routes) {
     $routes->get('pilih-anak', 'AuthController::pilihAnakView');
     $routes->get('set-anak/(:segment)', 'AuthController::setAnakActive/$1');
     
@@ -84,7 +84,7 @@ $routes->group('wali', function($routes) {
 });
 
 // PERUBAHAN: Penambahan Rute Baru untuk Kepala Sekolah
-$routes->group('kepsek', function($routes) {
+$routes->group('kepsek', ['filter' => 'auth:ks'], function($routes) {
     $routes->get('arsip', 'DashboardController::arsip');
     $routes->post('arsip/export', 'DashboardController::exportPDF');
 });

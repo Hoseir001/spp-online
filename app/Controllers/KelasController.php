@@ -31,10 +31,6 @@ class KelasController extends BaseController
     // --- MANAJEMEN KELAS & RUANGAN ---
     public function index()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         $kelas = $this->kelasModel->select('kelas.*, ruang_kelas.nama_ruangan, ruang_kelas.gedung')
                                   ->join('ruang_kelas', 'ruang_kelas.id_ruang = kelas.id_ruangan', 'left')
                                   ->findAll();
@@ -88,10 +84,6 @@ class KelasController extends BaseController
     // --- DISTRIBUSI KELAS SISWA (FR-11) ---
     public function distribusiIndex()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') {
-            return redirect()->to('/login');
-        }
-
         // Ambil tahun pelajaran aktif secara default
         $tahunAktif = $this->tahunModel->where('status', 'Aktif')->first();
         

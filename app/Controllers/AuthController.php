@@ -234,10 +234,6 @@ class AuthController extends BaseController
 
     // --- TEMPORARY DASHBOARDS FOR TESTING ---
     public function dashboardWali() {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'wali') {
-            return redirect()->to('/login');
-        }
-        
         // Jika belum memilih anak aktif di session, arahkan ke halaman pilih anak
         if (!session()->get('active_child_nis')) {
             return redirect()->to('/wali/pilih-anak');
@@ -247,22 +243,16 @@ class AuthController extends BaseController
     }
 
     public function dashboardAdmin() {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'admin') return redirect()->to('/login');
         return view('admin/dashboard', ['title' => 'Admin / Bendahara']);
     }
 
     public function dashboardKepsek() {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'ks') return redirect()->to('/login');
         return view('dashboard_temp', ['title' => 'Kepala Sekolah']);
     }
 
     // Tampilkan halaman pilih anak
     public function pilihAnakView()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'wali') {
-            return redirect()->to('/login');
-        }
-
         // Cari data orang tua berdasarkan user ID aktif
         $ortu = $this->orangTuaModel->where('id_user', session()->get('id_user'))->first();
         
@@ -281,10 +271,6 @@ class AuthController extends BaseController
     // Set anak yang aktif dipantau di session global
     public function setAnakActive($nis)
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'wali') {
-            return redirect()->to('/login');
-        }
-
         $siswa = $this->siswaModel->find($nis);
         if ($siswa) {
             session()->set([

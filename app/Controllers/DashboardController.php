@@ -19,10 +19,6 @@ class DashboardController extends BaseController
     // --- DASHBOARD UTAMA KEPALA SEKOLAH ---
     public function index()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'ks') {
-            return redirect()->to('/login');
-        }
-
         $db = \Config\Database::connect();
 
         // 1. Hitung total pendapatan (Lunas)
@@ -72,10 +68,6 @@ class DashboardController extends BaseController
     // --- HALAMAN REKAP ARSIP BULANAN ---
     public function arsip()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'ks') {
-            return redirect()->to('/login');
-        }
-
         $data = [
             'title'      => 'Arsip Laporan Bulanan',
             'tahun_list' => $this->tahunModel->findAll(),
@@ -88,10 +80,6 @@ class DashboardController extends BaseController
     // --- DOWNLOAD REKAP LAPORAN BULANAN (PDF) ---
     public function exportPDF()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'ks') {
-            return redirect()->to('/login');
-        }
-
         $id_tahun = $this->request->getPost('id_tahun');
         $bulan    = $this->request->getPost('bulan');
 

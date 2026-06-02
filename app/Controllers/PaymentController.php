@@ -30,10 +30,6 @@ class PaymentController extends BaseController
     // Tampilkan daftar tagihan aktif anak di sisi Wali Murid
     public function tagihanWali()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'wali') {
-            return redirect()->to('/login');
-        }
-
         $nis = session()->get('active_child_nis');
         if (!$nis) {
             return redirect()->to('/wali/pilih-anak');
@@ -98,10 +94,6 @@ class PaymentController extends BaseController
     // --- TAMPILKAN RIWAYAT PEMBAYARAN SUKSES WALI MURID ---
     public function riwayatWali()
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'wali') {
-            return redirect()->to('/login');
-        }
-
         $nis = session()->get('active_child_nis');
         if (!$nis) {
             return redirect()->to('/wali/pilih-anak');
@@ -128,10 +120,6 @@ class PaymentController extends BaseController
     // --- CETAK BUKTI BAYAR PDF (DOMPDF) ---
     public function cetakBukti($id_bayar)
     {
-        if (!session()->get('isLoggedIn') || session()->get('role') !== 'wali') {
-            return redirect()->to('/login');
-        }
-
         $db = \Config\Database::connect();
         $pembayaran = $db->table('pembayaran')
                          ->select('pembayaran.*, tagihan.bulan, tagihan.nominal, tahun_pelajaran.tahun_akademik, siswa.nama_siswa, siswa.nis')
