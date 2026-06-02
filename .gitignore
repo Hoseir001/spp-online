@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Writable
+writable/cache/*
+writable/logs/*
+writable/debugbar/*
+writable/session/*
+writable/uploads/*
+!writable/.gitkeep
+
+# Vendor
+vendor/
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (jika ada frontend build)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Temporary
+*.tmp
+*.cache
+.phpunit.result.cache
+
+# OS-specific
+desktop.ini
