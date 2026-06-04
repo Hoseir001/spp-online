@@ -12,6 +12,7 @@ use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\PageCache;
 use CodeIgniter\Filters\PerformanceMetrics;
 use CodeIgniter\Filters\SecureHeaders;
+use CodeIgniter\Filters\RateLimiter;
 use App\Filters\AuthFilter;
 
 class Filters extends BaseFilters
@@ -36,6 +37,7 @@ class Filters extends BaseFilters
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
         'auth'          => AuthFilter::class,
+        'rate'          => RateLimiter::class,
     ];
 
     /**
@@ -97,7 +99,10 @@ class Filters extends BaseFilters
      *
      * @var array<string, list<string>>
      */
-    public array $methods = [];
+    public array $methods = [
+        // Rate limit all POST requests as a general security measure
+        'post' => ['rate']
+    ];
 
     /**
      * List of filter aliases that should run on any

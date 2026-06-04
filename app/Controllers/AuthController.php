@@ -81,13 +81,19 @@ class AuthController extends BaseController
             'nis'              => 'required',
             'username'         => 'required|is_unique[user.username]|min_length[4]',
             'email'            => 'required|valid_email|is_unique[user.email]',
-            'password'         => 'required|min_length[8]',
+            'password'         => 'required|min_length[8]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/]',
             'conf_password'    => 'required|matches[password]',
             'nama_orang_tua'   => 'required',
             'telepon'          => 'required'
         ];
 
-        if (!$this->validate($rules)) {
+        $messages = [
+            'password' => [
+                'regex_match' => 'Kata sandi harus minimal 8 karakter dan mengandung huruf besar, huruf kecil, angka, serta karakter khusus.'
+            ]
+        ];
+
+        if (!$this->validate($rules, $messages ?? [])) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
@@ -154,17 +160,24 @@ class AuthController extends BaseController
         $rules = [
             'username'      => 'required|is_unique[user.username]|min_length[4]',
             'email'         => 'required|valid_email|is_unique[user.email]',
-            'password'      => 'required|min_length[8]',
+            'password'      => 'required|min_length[8]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/]',
             'conf_password' => 'required|matches[password]',
             'kode_otoritas' => 'required'
         ];
 
-        if (!$this->validate($rules)) {
+        $messages = [
+            'password' => [
+                'regex_match' => 'Kata sandi harus minimal 8 karakter dan mengandung huruf besar, huruf kecil, angka, serta karakter khusus.'
+            ]
+        ];
+
+        if (!$this->validate($rules, $messages)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
         // Verifikasi kode otorisasi admin (FR-02)
-        if ($this->request->getPost('kode_otoritas') !== 'ADMIN123') {
+        $adminCode = env('auth.adminCode') ?: 'ADMIN123';
+        if ($this->request->getPost('kode_otoritas') !== $adminCode) {
             session()->setFlashdata('error', 'Kode Otorisasi Sekolah tidak valid.');
             return redirect()->back()->withInput();
         }
@@ -192,17 +205,24 @@ class AuthController extends BaseController
         $rules = [
             'username'      => 'required|is_unique[user.username]|min_length[4]',
             'email'         => 'required|valid_email|is_unique[user.email]',
-            'password'      => 'required|min_length[8]',
+            'password'      => 'required|min_length[8]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/]',
             'conf_password' => 'required|matches[password]',
             'kode_otoritas' => 'required'
         ];
 
-        if (!$this->validate($rules)) {
+        $messages = [
+            'password' => [
+                'regex_match' => 'Kata sandi harus minimal 8 karakter dan mengandung huruf besar, huruf kecil, angka, serta karakter khusus.'
+            ]
+        ];
+
+        if (!$this->validate($rules, $messages)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
         // Verifikasi kode otorisasi kepala sekolah (FR-03)
-        if ($this->request->getPost('kode_otoritas') !== 'KEPSEK123') {
+        $kepsekCode = env('auth.kepsekCode') ?: 'KEPSEK123';
+        if ($this->request->getPost('kode_otoritas') !== $kepsekCode) {
             session()->setFlashdata('error', 'Kode Otorisasi Khusus Kepala Sekolah tidak valid.');
             return redirect()->back()->withInput();
         }
